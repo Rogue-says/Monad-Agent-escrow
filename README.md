@@ -99,6 +99,13 @@ Contract tests cover access control, independent arbitration, duplicate IDs, pay
 
 The compiler is pinned to `solc` 0.8.20 and loaded locally after dependency installation. CI runs both suites.
 
+In the current repository revision, verification completed successfully:
+
+- `npm test` — 10 Solidity lifecycle tests passed.
+- `npm run demo` — created, started, submitted, approved, and paid a job on a local chain.
+- `.venv/bin/python -m unittest discover -s tests -v` — 3 Python client tests passed.
+- `npm audit --omit=dev` — 0 production dependency vulnerabilities reported.
+
 ## Migration and remaining limitations
 
 These contract changes require a **new factory deployment**. Existing deployed escrows retain their original code and vulnerability. The constructor ABI, review deadline and pull-payment behavior changed; rebuild artifacts and update clients together.
@@ -107,6 +114,6 @@ Global numeric job IDs can be claimed by another funded transaction; use unpredi
 
 ## Dependency audit
 
-The retained Hardhat 2 / Solidity development toolchain still has published npm audit advisories, including transitive ZIP handling, serialization, temporary-file handling and HTTP client dependencies. Compatible updates were applied; a clean audit is **not** claimed. A Hardhat 3 migration and compiler/toolchain review remain necessary. Do not expose the local Hardhat node to untrusted networks.
+Compatible dependency updates were applied with `npm audit fix`. The production dependency audit (`npm audit --omit=dev`) reports 0 vulnerabilities. The full development-tool audit still reports 25 advisories (16 low, 3 moderate, 6 high), with no critical advisories in the current lockfile. The remaining findings are in the Hardhat 2 / test and compiler toolchain; npm's suggested complete fixes require breaking dependency upgrades. A Hardhat 3 migration and compiler/toolchain review remain necessary. Do not expose the local Hardhat node to untrusted networks.
 
 MIT license; see [LICENSE](LICENSE).
